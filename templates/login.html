@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Login · PhishGuard{% endblock %}
+{% block content %}<section class="auth card"><h1>Welcome back</h1><p class="muted">Sign in to scan and review URLs.</p>
+<form method="post" class="stack">
+<label>Username or email<input name="identity" required autocomplete="username"></label>
+<label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+<button class="primary">Login</button>
+</form><p class="muted">New here? <a href="{{ url_for('register') }}">Create an account</a></p></section>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Admin Dashboard · PhishGuard{% endblock %}
+{% block content %}<section class="hero"><div><p class="eyebrow">ADMINISTRATION</p><h1>Admin Dashboard</h1><p class="muted">Overview of registered users and URL scans.</p></div></section>
+<div class="stats"><div class="card stat"><span>Total users</span><strong>{{ total_users }}</strong></div><div class="card stat"><span>Total scans</span><strong>{{ total_scans }}</strong></div><div class="card stat"><span>Scans flagged for review</span><strong>{{ risky_scans }}</strong></div></div>
+<section class="card"><h2>Latest 20 scans</h2>{% if latest %}<div class="tablewrap"><table><thead><tr><th>User</th><th>URL</th><th>Verdict</th><th>Score</th><th>Date</th></tr></thead><tbody>
+{% for s in latest %}<tr><td>{{ s.user.username }}</td><td class="break">{{ s.url }}</td><td>{{ s.verdict }}</td><td>{{ s.score }}</td><td>{{ s.created_at.strftime('%d %b %Y %H:%M') }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">No scans recorded.</p>{% endif %}</section>{% endblock %}

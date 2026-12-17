@@ -1,0 +1,8 @@
+Flask==3.1.1
+Flask-SQLAlchemy==3.1.1
+PyMySQL==1.1.1
+requests==2.32.4
+beautifulsoup4==4.13.4
+python-whois==0.9.5
+reportlab==4.4.2
+python-dotenv==1.1.1

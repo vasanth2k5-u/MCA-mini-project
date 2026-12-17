@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Scanner · PhishGuard{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">URL SECURITY ANALYSIS</p><h1>Phishing URL Detection</h1><p class="muted">Analyze threat intelligence, domain age, page behaviour, navigation and connection security.</p></div></section>
+<section class="card">
+<form method="post" class="scanform"><label for="url">Website URL</label><div class="inputrow"><input id="url" name="url" type="text" placeholder="https://example.com" required><button class="primary">Scan URL</button></div></form>
+<p class="hint">Only scan websites you are authorized to inspect. Private/local network destinations are blocked.</p>
+</section>
+{% if result %}
+<section class="card result">
+<div class="resulthead"><div><p class="eyebrow">LATEST SCAN</p><h2>{{ result.verdict }}</h2><p class="muted break">{{ result.url }}</p></div><div class="score">{{ result.score }}<small>/100 risk</small></div></div>
+<div class="meter"><span style="width: {{ result.score }}%"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Check</th><th>Status</th><th>Finding</th></tr></thead><tbody>
+{% for feature, data in result.results.items() %}<tr><td>{{ feature }}</td><td><span class="pill {{ data[0]|lower }}">{{ data[0] }}</span></td><td>{{ data[1] }}</td></tr>{% endfor %}
+</tbody></table></div>
+<a class="button secondary" href="{{ url_for('report', scan_id=result.scan_id) }}">Download PDF report</a>
+<p class="hint">A low score does not prove a site is safe. Unknown checks are not counted as safe.</p>
+</section>
+{% endif %}
+<section class="card"><div class="sectionhead"><h2>Recent scans</h2><a href="{{ url_for('history') }}">View all</a></div>
+{% if recent %}<div class="tablewrap"><table><thead><tr><th>URL</th><th>Verdict</th><th>Date</th><th>Report</th></tr></thead><tbody>
+{% for s in recent %}<tr><td class="break">{{ s.url }}</td><td>{{ s.verdict }}</td><td>{{ s.created_at.strftime('%d %b %Y %H:%M') }}</td><td><a href="{{ url_for('report', scan_id=s.id) }}">PDF</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">No scans yet. Enter a URL above to begin.</p>{% endif %}</section>
+{% endblock %}

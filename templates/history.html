@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Scan History · PhishGuard{% endblock %}
+{% block content %}<section class="card"><div class="sectionhead"><div><p class="eyebrow">YOUR ACTIVITY</p><h1>Detection History</h1></div><a href="{{ url_for('dashboard') }}">New scan</a></div>
+{% if scans %}<div class="tablewrap"><table><thead><tr><th>URL</th><th>Verdict</th><th>Score</th><th>Date</th><th>Report</th></tr></thead><tbody>
+{% for s in scans %}<tr><td class="break">{{ s.url }}</td><td>{{ s.verdict }}</td><td>{{ s.score }}/100</td><td>{{ s.created_at.strftime('%d %b %Y %H:%M') }}</td><td><a href="{{ url_for('report', scan_id=s.id) }}">PDF</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">Your scan history is empty.</p>{% endif %}</section>{% endblock %}
